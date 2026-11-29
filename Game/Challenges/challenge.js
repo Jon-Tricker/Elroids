@@ -8,11 +8,12 @@ class Challenge {
 
     name;           // Challenge name.
 
-    // Starting conditions
-    system;        // Staring start system
-    damage;        // Starting ship damage (%)
-    docked;        // Start docked?
-    reputation;    // Starting rep.
+    // Default starting conditions
+    system = "Sol";        // Staring start system
+    damage = 0;            // Starting ship damage (%)
+    docked = false;        // Start docked?
+    reputation = 0.4;      // Starting rep.
+    credits = 0;           // Starting credits.
 
     getName() {
         return (this.name)
@@ -34,12 +35,17 @@ class Challenge {
         return (this.reputation);
     }
 
+    getCredits() {
+        return(this.credits);
+    }
+
     // Configure game to match challenge.
     setupGame(game) {
         game.startDocked = this.getDocked();
         game.startSystem = this.getSystem();
         game.preDamage = this.getDamage();
         game.player.reputation = this.getReputation();
+        game.player.credits = this.getCredits();
     }
 
     // Check if challenge completed.

@@ -163,22 +163,19 @@ class Goods {
         let value = this.type.cost;
         if (undefined != system) {
             let sysLevel = system.spec.techLevel;
-
             if (sysLevel < this.getTechLevel()) {
-                value *= 1 + ((this.getTechLevel() - sysLevel) * 0.2);
+                value *= 1 + ((this.getTechLevel() - sysLevel) * 0.3);
             }
 
             sysLevel = system.spec.magicLevel;
-
             if (sysLevel < this.getMagicLevel()) {
-                value *= 1 + ((this.getMagicLevel() - sysLevel) * 0.2);
+                value *= 1 + ((this.getMagicLevel() - sysLevel) * 0.3);
             }
 
             // Illegal goods are more valuable ... if you can get away with it.
             sysLevel = system.spec.lawLevel;
-
             if (sysLevel > this.getLawLevel()) {
-                value *= 1 + ((sysLevel - this.getLawLevel()) * 0.2);
+                value *= 1 + ((sysLevel - this.getLawLevel()) * 0.3);
             }
         }
 

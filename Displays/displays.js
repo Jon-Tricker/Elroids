@@ -155,10 +155,12 @@ class Displays {
         this.animateStatus();
 
         if (this.terminalIsOn) {
-            this.terminal.animate(date, keyboard);
-            this.menuSystem.animate(date, keyboard);
+            // Suspend terminal while messages are displayed.
+            if (0 == this.msgs.length) {
+                this.terminal.animate(date, keyboard);
+                this.menuSystem.animate(date, keyboard);
+            }
         }
-
     }
 
     animateControls() {
@@ -170,7 +172,7 @@ class Displays {
         this.controlsCtx.fillRect(0, 0, this.controls.width, this.controls.height);
         this.controlsCtx.globalAlpha = 1;
         this.controlsCtx.fillStyle = this.defaultColour;
-        
+
         let game = Game.getGame();
         let text = "V" + game.getVersion() + "    Credits:" + this.printNum(game.player.getCredits()) +
             "    Reputation: " + Reputation.getRepInSystem(game.player, game.getSystem()).getText() + " (" + Number(game.player.getReputation()).toFixed(2).padStart(0) + ")" +

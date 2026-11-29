@@ -1,5 +1,9 @@
 // Ship control terminal screen (a, very limited, vt100 simulation)
 
+// Copyright (C) Jon Tricker 2026.
+// Released under the terms of the GNU Public licence (GPL)
+//      https://www.gnu.org/licenses/gpl-3.0.en.html
+
 // Let's take a modern GUI and reduce it to a 'corestore punk' interface so the younglings can learn what it was like :-).
 
 import * as THREE from 'three';

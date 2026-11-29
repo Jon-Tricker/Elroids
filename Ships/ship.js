@@ -127,18 +127,8 @@ class Ship extends ItemPers {
         } else {
             // Unpack old ship
             this.unpackShip(json);
-        }
 
-        // Dock ship if reqd.
-        if (undefined == json) {
-            if (Game.getGame().startDocked) {
-                // Doc ship to first station.
-                for (let station of this.location.system.stations) {
-                    this.dockedWith = station;
-                    break;
-                }
-            }
-        } else {
+            // Dock ship if reqd.
             if (undefined != json.dockedWith) {
                 let station = this.location.system.getItemById(json.dockedWith);
                 this.dockedWith = station;
@@ -203,7 +193,7 @@ class Ship extends ItemPers {
 
         // Unpack cargo
         this.compSets.baySet.loadFromJSON(json.cargo);
-        
+
         if (undefined != json.dockedWith) {
             this.dockedWith = this.location.system.getItemById(json.dockedWith);
         }
@@ -284,7 +274,7 @@ class Ship extends ItemPers {
     getGunPoint(direction) {
         // For a ship always the same point.
         return (this.hull.getGunPoint());
-    } 
+    }
 
     // Upgrade the hull (and graphics).
     setHull(hull) {
@@ -324,7 +314,7 @@ class Ship extends ItemPers {
 
     // For a normal ship thrust forward.
     getThrustVec() {
-        return(this.getOrientation());
+        return (this.getOrientation());
     }
 
     accelerate() {
@@ -549,7 +539,7 @@ class Ship extends ItemPers {
     }
 
     getUnladenMass() {
-        return(this.getCompSets().getMass() + this.ballast);
+        return (this.getCompSets().getMass() + this.ballast);
     }
 
     // Fire selected weapons

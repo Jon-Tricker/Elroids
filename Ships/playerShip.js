@@ -32,6 +32,15 @@ class PlayerShip extends Ship {
         if (undefined == json) {
             super(undefined, height, width, length, location, undefined, undefined, undefined, undefined, true, preDamage);
             this.originalPosition = location.clone();
+
+            // Dock if specified.
+            if (Game.getGame().startDocked) {
+                // Doc ship to first station.
+                for (let station of this.location.system.stations) {
+                    this.dockedWith = station;
+                    break;
+                }
+            }
         } else {
             super(json.ship);
             this.originalPosition = new Location(json.originalPosition);
@@ -267,8 +276,8 @@ class PlayerShip extends Ship {
     dock(station) {
         if (!super.dock(station)) {
             return (false);
-        } 
-        
+        }
+
         let game = Game.getGame();
 
         if (game.paused) {

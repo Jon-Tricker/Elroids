@@ -7,13 +7,13 @@ import Game from "../../game.js";
 import Challenge from "../challenge.js";
 
 class EndorChal extends Challenge {
-    name = "Escape from Endor";           // Challenge name.
+    name = "Escape from Endor";
 
     // Starting conditions
-    system = "Endor";        // Staring start system
-    damage = 55;             // Starting ship damage (%)
-    docked = true;           // Start docked?
-    reputation = 0.2;          // Starting rep.
+    system = "Endor"; 
+    damage = 55; 
+    docked = true; 
+    reputation = 0.2;
 
     // Check if challenge completed.
     // Normally part of animate loop.

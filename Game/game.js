@@ -18,11 +18,12 @@ import Displays from '../Displays/displays.js';
 import Utils from './Utils/utilities.js';
 import { modesMenu, ModesMenu } from '../Displays/Menus/modesMenu.js';
 import EndorChal from './Challenges/Endor/endorChal.js';
+import SolChal from './Challenges/Sol/solChal.js';
 import BugError from './bugError.js';
 
 const MAX_ROCK_VELOCITY = 25;       // m/s
 const MAX_ROCK_SIZE = 40;           // m
-const VERSION = "15.6";
+const VERSION = "15.7";
 
 const ANIMATE_RATE = 25;            // Target rate, frames/second
 
@@ -92,7 +93,8 @@ class Game {
 
     // List of challenges
     static challenges = {
-        EndorChal
+        EndorChal,
+        SolChal
     };
 
     constructor(uniSize, systemSize, maxRockCount, safeMode, soundOn, startDocked, challenge) {
