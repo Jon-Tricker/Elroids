@@ -1,6 +1,6 @@
 // A group of component sets, for example, a shopping catalogue.
 
-// Copyright (C) Jon Tricker 2023, 2025.
+// Copyright (C) Jon Tricker 2023 - 2026.
 // Released under the terms of the GNU Public licence (GPL)
 //      https://www.gnu.org/licenses/gpl-3.0.en.html
 
@@ -24,6 +24,7 @@ class ComponentSets extends JSONSet {
     mass;
     value;
     hp;
+    status;
 
     ship;
 
@@ -78,12 +79,15 @@ class ComponentSets extends JSONSet {
         this.mass = 0;
         this.hp = 0;
         this.value = 0;
+        this.status = 0;
         for (let set of this) {
             set.recalc();
             this.mass += set.getMass();
             this.value += set.getValue();
             this.hp += set.getCurrentHp();
+            this.status += set.getStatus();
         }
+        this.status = Math.ceil(this.status / this.size);
     }
 
     getMass() {
@@ -92,6 +96,10 @@ class ComponentSets extends JSONSet {
 
     getValue() {
         return (this.value);
+    }
+
+    getStatus() {
+        return (this.status);
     }
 
     getTotalThrust() {

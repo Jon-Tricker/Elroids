@@ -19,6 +19,7 @@ class ComponentsMenu {
         doc += "<P>"
 
         doc += "<P>Mass Unladen " + ship.getUnladenMass() + "(t), Total " + ship.getMass() + "(t)</P>";
+        doc += "<P>Status " + sets.getStatus() + "(%)</P>";
         doc += "<BR />";
 
         let setIndex = 0;

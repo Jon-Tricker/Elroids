@@ -1,4 +1,6 @@
-// Base list class for the components that make up a ship./ Copyright (C) Jon Tricker 2023, 2025, 2026.
+// Base list class for the components that make up a ship.
+// 
+// Copyright (C) Jon Tricker 2023, 2025, 2026.
 //
 // Released under the terms of the GNU Public licence (GPL)
 //      https://www.gnu.org/licenses/gpl-3.0.en.html
@@ -10,6 +12,7 @@ class ComponentSet extends GoodsSet {
     // Cached values
     hp;
     value;
+    status;
 
     // Can >1 be active
     multiOn = true;
@@ -27,7 +30,7 @@ class ComponentSet extends GoodsSet {
     }
 
     // Switch everything off.
-    allOff() { 
+    allOff() {
         for (let comp of this) {
             comp.setOn(false);
         }
@@ -37,24 +40,40 @@ class ComponentSet extends GoodsSet {
         super.recalc();
 
         this.hp = 0;
+        this.status = 0;
+        this.value = 0;
         for (let comp of this) {
             this.hp += comp.getCurrentHp();
+            this.status += comp.getStatus();
+
+            // Don't know which system to cost in so get base.
+            this.value += comp.getCost();
+        }
+
+        if (0 == this.size) {
+            this.status = 100;
+        } else {
+            this.status = Math.ceil(this.status / this.size);
         }
     }
 
     getValue() {
-        return(this.value);
+        return (this.value);
+    }
+
+    getStatus() {
+        return (this.status);
     }
 
     // Inflict a percentage of damage.
     // Used to simulate starting with damaged components.
-    preDamage(percent) { 
+    preDamage(percent) {
         for (let comp of this) {
             comp.preDamage(percent);
         }
         this.recalc();
     }
-    
+
     takeDamage(hits) {
         // Damage a random comp.
         let comp = this.getRandomElement();

@@ -10,7 +10,12 @@ class SolChal extends Challenge {
     name = "Sol Challenge";
 
     // Starting conditions
-    system = "Endor"; 
+    location = {
+            x: 100,
+            y: 100,
+            z: 100,
+            system: "Sol"
+        }
     docked = false; 
     reputation = 0.4;
 

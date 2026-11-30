@@ -5,7 +5,6 @@
 //      https://www.gnu.org/licenses/gpl-3.0.en.html
 
 import * as THREE from 'three';
-
 import Universe from '../GameItems/universe.js';
 import GameError from "./gameError.js"
 import { ComponentsList } from '../Trade/purchaseLists.js';
@@ -16,14 +15,13 @@ import Keyboard from "./Utils/keyboard.js";
 import Player from './player.js';
 import Displays from '../Displays/displays.js';
 import Utils from './Utils/utilities.js';
-import { modesMenu, ModesMenu } from '../Displays/Menus/modesMenu.js';
 import EndorChal from './Challenges/Endor/endorChal.js';
 import SolChal from './Challenges/Sol/solChal.js';
 import BugError from './bugError.js';
 
 const MAX_ROCK_VELOCITY = 25;       // m/s
 const MAX_ROCK_SIZE = 40;           // m
-const VERSION = "15.7";
+const VERSION = "15.8";
 
 const ANIMATE_RATE = 25;            // Target rate, frames/second
 
@@ -50,7 +48,15 @@ class Game {
     soundOn = false;
     testMode = false;
     startDocked = false;
-    startSystem = "Sol";
+
+    // Start location. JSON format.
+    startLocation = {
+            x: -200,
+            y: 100,
+            z: 0,
+            system: "Sol"
+        }
+        
     preDamage = undefined;
 
     // Current challenge
@@ -139,7 +145,10 @@ class Game {
         this.componentsList = new ComponentsList();
         this.goodsList = new GoodsList();
 
-        this.setup(undefined, uniSize, systemSize, maxRockCount);
+        this.setup(undefined, uniSize, systemSize, maxRockCount); 
+        
+        // Start loading sound buffers.
+        this.displays.terminal.playSound('coin', 0);
     }
 
     setup(json, uniSize, systemSize, maxRockCount) {

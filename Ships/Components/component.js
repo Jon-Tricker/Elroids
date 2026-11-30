@@ -39,6 +39,10 @@ class Component extends Goods {
         return (this.type.maxHp);
     }
 
+    getStatus() {
+        return(this.status);
+    }
+
     toJSON() {
         let json = super.toJSON();
         json.status = this.status;
@@ -260,10 +264,10 @@ class Component extends Goods {
             // Doubled if not docked.
             cost = this.type.cost * 2;
         } else {
-            if (this.isAvailableInSystem(ship.getSystem())) {
+            // if (this.isAvailableInSystem(ship.getSystem())) {
                 // Cost in this system
                 cost = this.getUnitCostInSystem(ship.getSystem());
-            }
+            // }
         }
         return (cost);
     }

@@ -165,7 +165,7 @@ class Universe {
         if (undefined != json) {
             this.system = this.getSystemByName(json.currentSystem);
         } else {
-            this.system = this.getSystemByName(Game.getGame().startSystem);
+            this.system = this.getSystemByName(Game.getGame().startLocation.system);
         }
     }
 
@@ -286,7 +286,7 @@ class Universe {
                     count++;
                 }
             } else {
-                this.ship = new PlayerShip(undefined, 5, 10, 20, new Location(undefined, -200, 100, 0, system), Game.getGame().preDamage);
+                this.ship = new PlayerShip(undefined, 5, 10, 20, new Location(Game.getGame().startLocation), Game.getGame().preDamage);
             }
         } else {
             this.ship = new PlayerShip(json.ship);

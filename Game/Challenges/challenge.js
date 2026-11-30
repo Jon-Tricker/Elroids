@@ -5,11 +5,17 @@
 //      https://www.gnu.org/licenses/gpl-3.0.en.html
 
 class Challenge {
-
     name;           // Challenge name.
 
-    // Default starting conditions
-    system = "Sol";        // Staring start system
+    // Default starting condition.
+
+    // Location. JSON format.
+    location = {
+            x: 500,
+            y: 500,
+            z: 500,
+            system: "Sol"
+        }
     damage = 0;            // Starting ship damage (%)
     docked = false;        // Start docked?
     reputation = 0.4;      // Starting rep.
@@ -19,8 +25,8 @@ class Challenge {
         return (this.name)
     }
 
-    getSystem() {
-        return (this.system)
+    getLocation() {
+        return (this.location)
     }
 
     getDamage() {
@@ -42,8 +48,8 @@ class Challenge {
     // Configure game to match challenge.
     setupGame(game) {
         game.startDocked = this.getDocked();
-        game.startSystem = this.getSystem();
         game.preDamage = this.getDamage();
+        game.startLocation = this.getLocation();
         game.player.reputation = this.getReputation();
         game.player.credits = this.getCredits();
     }

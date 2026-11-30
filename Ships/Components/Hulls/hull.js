@@ -8,10 +8,10 @@
 
 import * as THREE from 'three';
 import { Component, ComponentAct } from '../component.js';
-import ComponentSets from '../componentSets.js';
 import GameError from '../../../Game/gameError.js';
 import BugError from '../../../Game/bugError.js';
 import Location from '../../../Game/Utils/location.js';
+import HullDisplay from '../../../Displays/Components/hullDisplay.js';
 
 const DESCRIPTION = "Each ship had one 'hull'.\n" +
     "The hull has 'slots' into which other components can be fitted.\n" +
@@ -174,6 +174,11 @@ class Hull extends Component {
         sets.setSlots(hullSlots, engineSlots, weaponSlots, baySlots, avionicsSlots);
         // this.set = sets.hullSet;
         // sets.hullSet.add(this);
+    }  
+    
+    // Return the display panel for this component.
+    getDisplay(ctx, defaultColour) {
+        return (new HullDisplay(ctx, defaultColour, this));
     }
 
     getShipMaterial() {
