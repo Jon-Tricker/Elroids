@@ -155,11 +155,8 @@ class Displays {
         this.animateStatus();
 
         if (this.terminalIsOn) {
-            // Suspend terminal while messages are displayed.
-            if (0 == this.msgs.length) {
-                this.terminal.animate(date, keyboard);
-                this.menuSystem.animate(date, keyboard);
-            }
+            this.terminal.animate(date, keyboard);
+            this.menuSystem.animate(date, keyboard);
         }
     }
 
@@ -210,6 +207,11 @@ class Displays {
         let msg = new Message(message, expiry);
 
         this.msgs.push(msg);
+
+        // Suspend terminal while messages displated.
+        if (this.terminalIsOn) {
+            this.terminal.setSuspended(true);
+        }
     }
 
     animateStatus() {
@@ -232,7 +234,12 @@ class Displays {
 
             if ((0 != msg.expiry) && (date >= msg.expiry)) {
                 // Remove it.
-                this.msgs.splice(i, 1);
+                this.msgs.splice(i, 1); 
+                
+                // If no messages left resume terminal.
+                if ((this.terminalIsOn) && (0 == this.msgs.length)) {
+                    this.terminal.setSuspended(false);
+                }
             } else {
                 // Display it
                 this.msgCtx.strokeText(msg.text, this.msg.width / 2 - (this.pt / 2 * msg.text.length) / 2, this.msg.height / 2 - this.pt * (this.msgs.length / 2 - lineNo - 1));

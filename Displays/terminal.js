@@ -51,6 +51,8 @@ class Terminal extends DarkPanel {
     // Scroll to cursor mode
     scrollToCursorMode = true;
 
+    suspended = false;
+
     constructor(ctx, doc, defaultColour, rows, cols) {
         super(ctx, defaultColour, true);
         this.doc = doc;
@@ -102,7 +104,14 @@ class Terminal extends DarkPanel {
         // Display a grid for testing.
         // this.displayGrid();
 
-        this.displayBuffer(this.lineBuffer)
+        if (!this.suspended) {
+            this.displayBuffer(this.lineBuffer)
+        }
+    }
+
+    // Temproarily suspend/resume terminal
+    setSuspended(state) {
+        this.suspended = state;
     }
 
     // Print a line into the buffer

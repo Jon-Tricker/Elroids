@@ -23,15 +23,13 @@ class EndorChal extends Challenge {
     // Check if challenge completed.
     // Normally part of animate loop.
     isComplete() {
-        /*
-        let dockedWith =  Game.getGame().getShip().getDockedWith();
-        if ((undefined != dockedWith) && ("Endor" != dockedWith.location.system.spec.name)) {
-            return(true);
-        }
-        */
+        let dockedWith = Game.getGame().getShip().getDockedWith();
         if (90 < Game.getGame().getShip().compSets.getStatus()) {
-            return (true)
+            if ((undefined != dockedWith) && ("Endor" != dockedWith.location.system.spec.name)) {
+                return (true);
+            }
         }
+
         return (false);
     }
 }

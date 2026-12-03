@@ -65,7 +65,7 @@ class Player {
         // Add ship value.
         sc += Game.getGame().getShip().compSets.getValue();
 
-        // Don't add goods value ... don't know how mucj they will sell for.
+        // Don't add goods value ... don't know how much they will sell for.
         // sc += Game.getGame().getShip().compSets.baySet.getContentValue();
         
         // Sub starting score.
@@ -77,6 +77,11 @@ class Player {
 
         // Factor reputation
         sc *= 1 + this.getReputation()/25;
+
+        // Can't be negative.
+        if (0 > sc) {
+            sc = 0;
+        }
 
         return(Math.floor(sc));
     }

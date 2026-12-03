@@ -48,14 +48,14 @@ if (null == safeMode) {
   safeMode = undefined;
 }
 
-let challenge = script.getAttribute('challenge');
-if (null == challenge) {
-  challenge = undefined;
+let chalName = script.getAttribute('chalName');
+if (null == chalName) {
+  chalName = undefined;
 }
 
 // Create the game objects
 // Make universe a bit smaller than system. Reduces hyperspace travel times.
-const game = new Game(systemSize / 2, systemSize, rockCount, safeMode, soundOn, startDocked, challenge);
+const game = new Game(systemSize / 2, systemSize, rockCount, safeMode, soundOn, startDocked, chalName);
 
 // Add event listener on clicks.
 // It takes a while for auto repeat to kick in. Also we don't know how fast it will be. So

@@ -16,17 +16,26 @@ class SolChal extends Challenge {
             z: 100,
             system: "Sol"
         }
-    docked = false; 
+    docked = true; 
     reputation = 0.4;
+    damage = 60;
+    credits = 20000;
 
 
     // Check if challenge completed.
     // Normally part of animate loop.
     isComplete() {
-        let dockedWith =  Game.getGame().getShip().getDockedWith();
-        if ((undefined != dockedWith) && ("Endor" != dockedWith.location.system.spec.name)) {
+        if (70 < Game.getGame().getShip().compSets.getStatus()) {
             return(true);
         }
+
+        /*
+        let dockedWith =  Game.getGame().getShip().getDockedWith();
+        if (undefined != dockedWith) {
+            return(true);
+        }
+         */
+
         return (false);
     }
 }

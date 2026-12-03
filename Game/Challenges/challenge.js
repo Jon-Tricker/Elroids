@@ -5,8 +5,6 @@
 //      https://www.gnu.org/licenses/gpl-3.0.en.html
 
 class Challenge {
-    name;           // Challenge name.
-
     // Default starting condition.
 
     // Location. JSON format.
@@ -21,8 +19,20 @@ class Challenge {
     reputation = 0.4;      // Starting rep.
     credits = 0;           // Starting credits.
 
+    constuctor(json) {
+
+    }
+
+    toJSON() {
+        return(
+            {
+                name: this.getName()
+            }
+        );
+    }
+
     getName() {
-        return (this.name)
+        return (this.constructor.name);
     }
 
     getLocation() {

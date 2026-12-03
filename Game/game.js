@@ -21,7 +21,7 @@ import BugError from './bugError.js';
 
 const MAX_ROCK_VELOCITY = 25;       // m/s
 const MAX_ROCK_SIZE = 40;           // m
-const VERSION = "15.8";
+const VERSION = "15.9";
 
 const ANIMATE_RATE = 25;            // Target rate, frames/second
 
@@ -51,12 +51,12 @@ class Game {
 
     // Start location. JSON format.
     startLocation = {
-            x: -200,
-            y: 100,
-            z: 0,
-            system: "Sol"
-        }
-        
+        x: -200,
+        y: 100,
+        z: 0,
+        system: "Sol"
+    }
+
     preDamage = undefined;
 
     // Current challenge
@@ -103,12 +103,12 @@ class Game {
         SolChal
     };
 
-    constructor(uniSize, systemSize, maxRockCount, safeMode, soundOn, startDocked, challenge) {
+    constructor(uniSize, systemSize, maxRockCount, safeMode, soundOn, startDocked, chalName) {
 
         // Set the static
         Game.game = this;
 
-        this.player = new Player(undefined);  
+        this.player = new Player(undefined);
 
         if ((safeMode != undefined) && (safeMode.toLowerCase() == "true")) {
             this.safe = true;
@@ -129,29 +129,38 @@ class Game {
             this.player.addCredits(12345);
         }
 
-        // If we have a challenge overwrite values.
-        if((undefined != challenge) && ("" != challenge)) {
-            let constructor = Game.challenges[challenge]; 
-
-            if (undefined == constructor) {
-                throw new BugError("Unknown challenge \"" + challenge + "\".");
-            }
-
-            this.challenge = new constructor();
-            this.challenge.setupGame(this);
-        }
-
         // Create shopping list.
         this.componentsList = new ComponentsList();
         this.goodsList = new GoodsList();
 
-        this.setup(undefined, uniSize, systemSize, maxRockCount); 
-        
+        this.setup(undefined, uniSize, systemSize, maxRockCount, chalName);
+
         // Start loading sound buffers.
         this.displays.terminal.playSound('coin', 0);
     }
 
-    setup(json, uniSize, systemSize, maxRockCount) {
+    setup(json, uniSize, systemSize, maxRockCount, chalName) {
+        // Create challenge
+        if (undefined != json) {
+            if (undefined != json.challenge) {
+                chalName = json.challenge.name;
+            }
+        }
+
+        if ((undefined != chalName) && ("" != chalName)) {
+            let constructor = Game.challenges[chalName];
+
+            if (undefined == constructor) {
+                throw new BugError("Unknown challenge name \"" + chalName + "\".");
+            }
+
+            this.challenge = new constructor(json);
+
+            // If loading from JSON challenge is already set up.
+            if (undefined == json) {
+                this.challenge.setupGame(this);
+            }
+        }
 
         // Create universe
         if (undefined == json) {
@@ -215,6 +224,11 @@ class Game {
     }
 
     toJSON() {
+        let challenge;
+        if (undefined != this.challenge) {
+            challenge = this.challenge.toJSON();
+        }
+
         return {
             version: VERSION,
             cameraType: this.scene.camera.type,
@@ -224,7 +238,8 @@ class Game {
             maxSaucerCount: this.maxSaucerCount,
             safe: this.safe,
             player: this.player.toJSON(),
-            universe: this.universe.toJSON()
+            universe: this.universe.toJSON(),
+            challenge: challenge
         }
     }
 

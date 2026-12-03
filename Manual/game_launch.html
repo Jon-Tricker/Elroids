@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML>
+
+<HEAD>
+	<META HTTP-EQUIV="CONTENT-TYPE" CONTENT="text/html; charset=windows-1252">
+	<TITLE>Elroids Manual</TITLE>
+	<link rel="icon" type="image/x-icon" href="../Icon.ico">
+	<meta name="description" content="Elroids game manual.">
+	<meta name="keywords" content="elroids, manual">
+	<meta name="author" content="Jon Tricker">
+
+	<!-- Include external CSS -->
+	<link rel="stylesheet" href="../../mycss.css">
+
+</HEAD>
+<!--
+<BODY LANG="en-US" TEXT="#000080" LINK="#ff0000" VLINK="#0000ff" BGCOLOR="#c0c0c0" DIR="LTR">
+-->
+
+<BODY>
+	<P LANG="en-GB" ALIGN=CENTER><IMG SRC="../Logo.jpg" NAME="Logo" WIDTH=250 HEIGHT=200 BORDER=0></P>
+
+	<H2>Launch.</H2>
+	<P>The game is launched from a html page containing a line of the form:</P>
+	<UL>
+		<LI>&lt;script type="module" src="./main.js" rockCount="200" systemSize="5000" soundOn="true"
+			startDocked="false" safeMode="true" chalName="EndorChal"&gt;&lt;/script&gt;</LI>
+	</UL>
+
+	<H2>Supported arguments.</H2>
+	<UL>
+		<LI>rockCount - Number of rocks in each system.</LI>
+		<UL>
+			<LI>If set to 0 game is launched in 'test mode'.</LI>
+			<LI>MUST BE PRESENT. This argument is used to identify the launch script. In some environments this may not
+				be top of the stack.</LI>
+		</UL>
+		<LI>systemSize - Size of the system im meters. Hyperspace is half this size in kilometers.</LI>
+		<LI>soundOn - Start with sound enabled?</LI>
+		<LI>startDocked - Start with ship in dock?</LI>
+		<LI>safeMode - Start in safe mode?</LI>
+		<LI>chalName - Configure for a named 'challenge'. (See below).</LI>
+	</UL>
+
+	<H2>Challenges.</H2>
+	<P>Specific 'challenges' can override most of the above.</P>
+	<P>Several other options can also be specified in the challenge setup.</P>
+	<P>See 'challenge.js' cpde for more details.</P>
+
+</BODY>
+
+</HTML>
