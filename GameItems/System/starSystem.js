@@ -20,9 +20,6 @@ import SaucerPirate from '../../Ships/NonPlayerShips/Saucers/SaucerPirate.js';
 // Box to clear out arround respawn site.
 const RESPAWN_SIZE = 250;           // m
 
-// How often (average) are NPShips spawned.
-const NP_SHIP_FREQUENCY = 60000     // ms
-
 // How often mother saucers are spawned.
 const MOTHER_FREQUENCY = 30000      // ms
 
@@ -152,7 +149,7 @@ class StarSystem extends System {
             }
         }
 
-        if ((date > this.nPShipTimer) && (!Game.getGame().testMode)) {
+        if ((0 != Game.getGame().npShipFrequency) && (date > this.nPShipTimer) && (!Game.getGame().testMode)) {
             // Genrate new NPShip from one of the wormhole ends.
             let wormholeEnd = this.wormholeEnds.getRandomElement();
             let npShip = NPShipFactory.createRandom(wormholeEnd.location, true);
@@ -165,7 +162,7 @@ class StarSystem extends System {
                 police.setActive(true);
             }
 
-            this.nPShipTimer = date + NP_SHIP_FREQUENCY * (1 + Math.random()) * 0.5;
+            this.nPShipTimer = date + Game.getGame().npShipFrequency * (1 + Math.random()) * 0.5;
         }
 
         super.animate(date, keyBoard)

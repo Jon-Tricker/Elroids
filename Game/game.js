@@ -16,12 +16,12 @@ import Player from './player.js';
 import Displays from '../Displays/displays.js';
 import Utils from './Utils/utilities.js';
 import EndorChal from './Challenges/Endor/endorChal.js';
-import SolChal from './Challenges/Sol/solChal.js';
+import FlightChal from './Challenges/Flight/flightChal.js';
 import BugError from './bugError.js';
 
 const MAX_ROCK_VELOCITY = 25;       // m/s
 const MAX_ROCK_SIZE = 40;           // m
-const VERSION = "15.9";
+const VERSION = "15.10";
 
 const ANIMATE_RATE = 25;            // Target rate, frames/second
 
@@ -58,6 +58,10 @@ class Game {
     }
 
     preDamage = undefined;
+
+    // How often (average) are NPShips spawned.
+    // 0 = never.
+    npShipFrequency = 60000     // ms
 
     // Current challenge
     challenge;
@@ -100,7 +104,7 @@ class Game {
     // List of challenges
     static challenges = {
         EndorChal,
-        SolChal
+        FlightChal
     };
 
     constructor(uniSize, systemSize, maxRockCount, safeMode, soundOn, startDocked, chalName) {
@@ -237,6 +241,7 @@ class Game {
             soundOn: this.soundOn,
             maxSaucerCount: this.maxSaucerCount,
             safe: this.safe,
+            npShipFrequency: this.npShipFrequency,
             player: this.player.toJSON(),
             universe: this.universe.toJSON(),
             challenge: challenge
@@ -290,6 +295,7 @@ class Game {
         this.soundOn = json.soundOn;
         this.maxSaucerCount = json.maxSaucerCount;
         this.safe = json.safe;
+        this.npShipFrequency = json.npShipFrequency;
 
         this.player = new Player(json.player);
 
@@ -430,8 +436,8 @@ class Game {
 
         // Check for challenge completion.
         if (undefined != this.challenge) {
-            if (this.challenge.isComplete()) {
-                this.displays.addMessage("Great! Challenge '" + this.challenge.getName() + "' complete.", 10000);
+            if (this.challenge.isDone()) {
+                this.displays.addMessage(this.challenge.getDoneMsg(), 10000);
                 this.displays.terminal.playSound('tada', 0.5);
                 this.challenge = undefined;
             }

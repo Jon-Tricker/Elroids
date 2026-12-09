@@ -18,6 +18,7 @@ class Challenge {
     docked = false;        // Start docked?
     reputation = 0.4;      // Starting rep.
     credits = 0;           // Starting credits.
+    npShipFrequency = 60000     // Non player ship frequency (ms)
 
     constuctor(json) {
 
@@ -26,48 +27,33 @@ class Challenge {
     toJSON() {
         return(
             {
-                name: this.getName()
+                name: this.constructor.name
             }
         );
     }
 
     getName() {
-        return (this.constructor.name);
-    }
-
-    getLocation() {
-        return (this.location)
-    }
-
-    getDamage() {
-        return (this.damage);
-    }
-
-    getDocked() {
-        return (this.docked);
-    } 
-    
-    getReputation() {
-        return (this.reputation);
-    }
-
-    getCredits() {
-        return(this.credits);
+        return (this.name);
     }
 
     // Configure game to match challenge.
     setupGame(game) {
-        game.startDocked = this.getDocked();
-        game.preDamage = this.getDamage();
-        game.startLocation = this.getLocation();
-        game.player.reputation = this.getReputation();
-        game.player.credits = this.getCredits();
+        game.startDocked = this.docked;
+        game.preDamage = this.damage;
+        game.startLocation = this.location;
+        game.npShipFrequency = this.npShipFrequency;
+        game.player.reputation = this.reputation;
+        game.player.credits = this.credits;
     }
 
     // Check if challenge completed.
     // Normally part of animate loop.
-    isComplete() {
+    isDone() {
         return (false);
+    }
+
+    getDoneMsg() {
+        return("Great! Challenge '" + this.getName() + "' complete.");
     }
 }
 

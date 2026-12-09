@@ -48,7 +48,12 @@ if (null == safeMode) {
   safeMode = undefined;
 }
 
-let chalName = script.getAttribute('chalName');
+// Thry to get challenge name out of parent URL (?chalName="") attributes.
+let chalName = location.search.split('chalName=')[1];
+if (null == chalName) {
+  // Not present. Try to get it out of passed script attributes.
+  chalName = script.getAttribute('chalName');
+}
 if (null == chalName) {
   chalName = undefined;
 }
