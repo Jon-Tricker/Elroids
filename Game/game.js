@@ -21,7 +21,7 @@ import BugError from './bugError.js';
 
 const MAX_ROCK_VELOCITY = 25;       // m/s
 const MAX_ROCK_SIZE = 40;           // m
-const VERSION = "15.10";
+const VERSION = "15.11";
 
 const ANIMATE_RATE = 25;            // Target rate, frames/second
 

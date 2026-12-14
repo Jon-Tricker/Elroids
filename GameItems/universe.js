@@ -231,7 +231,7 @@ class Universe {
 
         if (undefined === json) {
             if (Game.getGame().testMode) {
-                this.ship = hip(undefined, 5, 10, 20, new Location(undefined, 0, 0, 0, system));
+                this.ship = new PlayerShip(undefined, 5, 10, 20, new Location(undefined, 0, 0, 0, system));
 
                 // Do some damage
                 this.ship.compSets.takeDamage(1);

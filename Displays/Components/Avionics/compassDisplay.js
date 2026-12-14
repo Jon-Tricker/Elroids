@@ -34,8 +34,8 @@ class CompassDisplay extends DarkPanel {
 
         if (undefined != thisship.dockedWith) {
             return;
-        }   
-        
+        }
+
         // Check we have a working compass component.
         let compass = thisship.compSets.avionicsSet.getCompass();
         if ((undefined == compass) || (!compass.isWorking())) {
@@ -48,14 +48,14 @@ class CompassDisplay extends DarkPanel {
         let universe = Game.getGame().universe;
 
         // Populate dots. 
-        if (typeof universe.system.getStations === "function") { 
+        if (typeof universe.system.getStations === "function") {
             // We may have stations.
             this.addDots(dots, universe.system.getStations(), STA_FRONT_COL, STA_REAR_COL);
         }
         this.addDots(dots, universe.system.getWormholeEnds(), WH_FRONT_COL, WH_REAR_COL);
 
         // Sort dots into size order. Largest first.
-        dots.sort(function(a, b){return b.size - a.size});
+        dots.sort(function (a, b) { return b.size - a.size });
 
         // Plot dots.
         for (let dot of dots) {
@@ -76,50 +76,58 @@ class CompassDisplay extends DarkPanel {
 
         for (let item of items) {
             let relPos = thisship.location.getRelative(item.getLocation());
-            
-            if ((undefined == closest) || (relPos.length() < closestRp.length())) {
-                closest = item;
-                closestRp = relPos;
+
+            // For now show them all.    
+            closest = item;
+            closestRp = relPos;
+
+            /*    
+                if ((undefined == closest) || (relPos.length() < closestRp.length())) {
+                    closest = item;
+                    closestRp = relPos;
+                }
             }
-        }
-
-        if (undefined == closest) {
-            return;
-        }
-
-        // Make it back relative to world and then Rotate to same angle as ship.
-        closestRp.add(thisship.location, false);
-        thisship.worldToLocal(closestRp);
-
-        let closestRpLen = closestRp.length();
-
-        // Check if behind
-        let colour = frontColour;
-        if (0 > closestRp.x) {
-            colour = rearColour;
-        }
-
-        // Work out dot size
-        let size = this.radius / 10;
-        if (RANGE > closestRpLen) {
-            size = (this.radius / 2) * (RANGE - closestRpLen) / RANGE;
-            if (size < this.radius / 10) {
-                size = this.radius / 10;
+            */
+    
+            if (undefined == closest) {
+                return;
             }
-        }
 
-        // Scale to circle.
-        let pos = new THREE.Vector2(-closestRp.y, -closestRp.z);
-        if (pos.length() > RANGE) {
-            pos.normalize();
-        } else {
-            pos.divideScalar(RANGE);
-        }
-        pos.multiplyScalar(this.radius - size);
+            // Make it back relative to world and then Rotate to same angle as ship.
+            closestRp.add(thisship.location, false);
+            thisship.worldToLocal(closestRp);
 
-        // Make dot.
-        let dot = new Dot(pos.x, pos.y, size, colour);
-        dots.push(dot);
+            let closestRpLen = closestRp.length();
+
+            // Check if behind
+            let colour = frontColour;
+            if (0 > closestRp.x) {
+                colour = rearColour;
+            }
+
+            // Work out dot size
+            let size = this.radius / 10;
+            if (RANGE > closestRpLen) {
+                size = (this.radius / 2) * (RANGE - closestRpLen) / RANGE;
+                if (size < this.radius / 10) {
+                    size = this.radius / 10;
+                }
+            }
+
+            // Scale to circle.
+            let pos = new THREE.Vector2(-closestRp.y, -closestRp.z);
+            if (pos.length() > RANGE) {
+                pos.normalize();
+            } else {
+                pos.divideScalar(RANGE);
+            }
+            pos.multiplyScalar(this.radius - size);
+
+            // Make dot.
+            let dot = new Dot(pos.x, pos.y, size, colour);
+            dots.push(dot);
+
+        }
 
         return;
     }

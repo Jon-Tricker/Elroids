@@ -119,7 +119,7 @@ class PlayerShip extends Ship {
     setEngineSound(state) {
         super.setEngineSound(state);
         if (true == state) {
-            this.playSound("roar", 0.5, true);
+            this.playSound("roar", 0.3, true);
         } else {
             this.stopSound("roar");
         }
