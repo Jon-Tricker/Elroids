@@ -19,9 +19,6 @@ class FlightChal extends Challenge {
     docked = false; 
     npShipFrequency = 0;
 
-
-    // Check if challenge completed.
-    // Normally part of animate loop.
     isDone() {
         let ship = Game.getGame().getShip();
         let loc=ship.location;

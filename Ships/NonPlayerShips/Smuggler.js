@@ -9,7 +9,7 @@ import MediumHull from '../Components/Hulls/mediumHull.js';
 import MediumEngine from '../Components/Engines/mediumEngine.js';
 import DumbMissileWeapon from '../Components/Weapons/dumbMissileWeapon.js';
 import MediumBay from '../Components/Bays/mediumBay.js';
-import { BasicAI } from './basicAI.js';
+import { BasicAI, OpFailed } from './basicAI.js';
 
 class SmugglerAI extends BasicAI {
 
@@ -32,8 +32,17 @@ class SmugglerAI extends BasicAI {
                 done = this.navToApproachPoint(date);
                 break;
 
-            case 2:
-                done = this.dock(date);
+            case 2:    
+                try {
+                    done = this.dock(date);
+                }
+                catch (e) { 
+                    if (e instanceof OpFailed) {
+                        this.pc = 6;
+                    } else {
+                        throw e;
+                    }
+                }
                 break;
 
             case 3:

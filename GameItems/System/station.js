@@ -99,6 +99,10 @@ class Station extends ItemPers {
         return (json);
     }
 
+    getDockedItems() {
+        return(this.dockedItems);
+    }
+
     // Dock something to us.
     // Return true if sucessfull.
     dock(that) {

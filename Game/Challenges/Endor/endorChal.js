@@ -20,8 +20,6 @@ class EndorChal extends Challenge {
     docked = true;
     reputation = 0.2;
 
-    // Check if challenge completed.
-    // Normally part of animate loop.
     isDone(){
         let dockedWith = Game.getGame().getShip().getDockedWith();
         if (90 < Game.getGame().getShip().compSets.getStatus()) {

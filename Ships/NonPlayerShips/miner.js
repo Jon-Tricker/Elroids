@@ -8,7 +8,7 @@ import MediumHull from '../Components/Hulls/mediumHull.js';
 import BasicEngine from '../Components/Engines/basicEngine.js';
 import MediumBay from '../Components/Bays/mediumBay.js';
 import DumbMissileWeapon from '../Components/Weapons/dumbMissileWeapon.js';
-import { BasicAI } from './basicAI.js';
+import { BasicAI, OpFailed } from './basicAI.js';
 import Rock from '../../GameItems/rock.js';
 import Mineral from '../../GameItems/mineral.js';
 
@@ -80,7 +80,16 @@ class MinerAI extends BasicAI {
                 break;
 
             case 6:
-                done = this.dock(date);
+                try {
+                    done = this.dock(date);
+                }
+                catch (e) { 
+                    if (e instanceof OpFailed) {
+                        this.pc = 10;
+                    } else {
+                        throw e;
+                    }
+                }
                 break;
 
             case 7:

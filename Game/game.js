@@ -17,11 +17,13 @@ import Displays from '../Displays/displays.js';
 import Utils from './Utils/utilities.js';
 import EndorChal from './Challenges/Endor/endorChal.js';
 import FlightChal from './Challenges/Flight/flightChal.js';
+import Dock1Chal from './Challenges/Dock1/dock1Chal.js';
+import Dock2Chal from './Challenges/Dock2/dock2Chal.js';
 import BugError from './bugError.js';
 
 const MAX_ROCK_VELOCITY = 25;       // m/s
 const MAX_ROCK_SIZE = 40;           // m
-const VERSION = "15.11";
+const VERSION = "15.12";
 
 const ANIMATE_RATE = 25;            // Target rate, frames/second
 
@@ -104,7 +106,9 @@ class Game {
     // List of challenges
     static challenges = {
         EndorChal,
-        FlightChal
+        FlightChal,
+        Dock1Chal,
+        Dock2Chal
     };
 
     constructor(uniSize, systemSize, maxRockCount, safeMode, soundOn, startDocked, chalName) {

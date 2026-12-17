@@ -31,6 +31,11 @@ const FIRE_RANGE = 300;
 // Average fire frequency
 const FIRE_FREQ = 1000;  // ms
 
+// Could not complete operation exception.
+class OpFailed extends Error {
+
+}
+
 class BasicAI {
     // Attitude to player.
     hostile = false;
@@ -114,7 +119,16 @@ class BasicAI {
                 break;
 
             case 2:
-                done = this.dock(date);
+                try {
+                    done = this.dock(date);
+                }
+                catch (e) {
+                    if (e instanceof OpFailed) {
+                        this.pc = 0;
+                    } else {
+                        throw e;
+                    }
+                }
                 break;
 
             case 3:
@@ -223,15 +237,20 @@ class BasicAI {
             this.dest = ship.location.system.stations.values().next().value;
         }
 
-        // If docking blocked give up.
-        if (ship.getLocation().distanceTo(this.dest.getLocation()) > Game.getGame().getShip().getLocation().distanceTo(this.dest.getLocation())) {
-            return (true);
-        }
-
         if (undefined != ship.dockedWith) {
+            // Already docked.
             this.dest = undefined;
             return (true);
         }
+
+        // If docking blocked give up.
+        if (0 != this.dest.getDockedItems().size) {
+            throw new OpFailed("Bay blocked")
+        }
+        if (ship.getLocation().distanceTo(this.dest.getLocation()) > Game.getGame().getShip().getLocation().distanceTo(this.dest.getLocation())) {
+            throw new OpFailed("Ship too close")
+        }
+
 
         if (this.navigateTo(this.dest, Station.getMaxDockingSpeed() / 2)) {
             return (true)
@@ -590,4 +609,4 @@ class BasicAI {
     }
 }
 
-export { BasicAI };
+export { BasicAI, OpFailed };

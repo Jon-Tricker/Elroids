@@ -54,15 +54,22 @@ class CompassDisplay extends DarkPanel {
         }
         this.addDots(dots, universe.system.getWormholeEnds(), WH_FRONT_COL, WH_REAR_COL);
 
-        // Sort dots into size order. Largest first.
+        // Sort dots into size order. Largest first so large, close dots don't cover small, distant dots.
         dots.sort(function (a, b) { return b.size - a.size });
 
         // Plot dots.
         for (let dot of dots) {
+
+            // Draw fill.
             this.ctx.beginPath();
             this.ctx.fillStyle = dot.colour;
             this.ctx.arc(dot.x + this.x + this.width / 2, dot.y + this.y + this.height / 2, dot.size, 0, 2 * Math.PI);
             this.ctx.fill();
+
+            // Draw outline 
+            this.ctx.strokeStyle = "black";
+            this.ctx.arc(dot.x + this.x + this.width / 2, dot.y + this.y + this.height / 2, dot.size, 0, 2 * Math.PI);
+            this.ctx.stroke();
         }
     }
 
@@ -88,7 +95,7 @@ class CompassDisplay extends DarkPanel {
                 }
             }
             */
-    
+
             if (undefined == closest) {
                 return;
             }
@@ -114,13 +121,20 @@ class CompassDisplay extends DarkPanel {
                 }
             }
 
-            // Scale to circle.
+            // Plot at edge
             let pos = new THREE.Vector2(-closestRp.y, -closestRp.z);
-            if (pos.length() > RANGE) {
-                pos.normalize();
-            } else {
-                pos.divideScalar(RANGE);
+            let posLen = pos.length();
+            pos.normalize();
+
+            // Move towards centre
+            if (posLen < Math.abs(closestRp.x)) {
+                if (0 != Math.abs(closestRp.x)) {
+                    pos.divideScalar(Math.abs(closestRp.x) / posLen);
+                } else {
+                    pos = new THREE.Vector2()
+                }
             }
+
             pos.multiplyScalar(this.radius - size);
 
             // Make dot.
